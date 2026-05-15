@@ -24,7 +24,7 @@ body {
     margin: 0;
     padding: 0;
     overflow-x: hidden; /* 모바일 가로 화면 밖으로 삐져나가는 현상 방지 */
-    font-family: sans-serif; /* OMGF 최적화를 위한 시스템 폰트 및 구글 폰트 대비 */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* 시스템 기본 폰트 사용 (Windows, Mac, iOS, Android) */
     background-color: #ffffff;
     color: #333;
     word-wrap: break-word;
@@ -262,7 +262,7 @@ pre code,
     font-weight: 700;
     margin-right: 0.5em;
     color: #007cba;
-    font-size: 0.95rem;
+    font-size: 1.1rem;
 }
 
 .entry-tags a {
@@ -272,7 +272,7 @@ pre code,
     padding: 5px 12px;
     margin: 0 6px 6px 0;
     border-radius: 20px;
-    font-size: 0.85rem;
+    font-size: 1.1rem;
     font-weight: 600;
     transition: background-color 0.3s, color 0.3s, transform 0.2s;
 }

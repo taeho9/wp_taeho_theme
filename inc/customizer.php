@@ -246,6 +246,22 @@ function taeho_theme_customize_register( $wp_customize ) {
         'priority'   => 55,
     ) );
 
+    // 본문 줄간격
+    $wp_customize->add_setting( 'post_line_height', array(
+        'default'           => '1.6',
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+    $wp_customize->add_control( 'post_line_height', array(
+        'label'       => __( '본문 줄간격', 'taehos-light-core' ),
+        'section'     => 'taeho_content_style_section',
+        'type'        => 'select',
+        'choices'     => array(
+            '1.4' => __( '좁게 (1.4)', 'taehos-light-core' ),
+            '1.6' => __( '보통 (1.6)', 'taehos-light-core' ),
+            '1.8' => __( '넓게 (1.8)', 'taehos-light-core' ),
+        ),
+    ) );
+
     // H2 태그 박스 스타일
     $wp_customize->add_setting( 'h2_tag_style', array(
         'default'           => 'none',
@@ -555,6 +571,7 @@ function taeho_theme_dynamic_css() {
         .entry-content p,
         .entry-content li {
             font-size: {$post_font_size_desktop}px;
+            line-height: {$post_line_height};
         }
         
         /* 목록 페이지(메인, 카테고리 등) 데스크탑 폰트 크기 */

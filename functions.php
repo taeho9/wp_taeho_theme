@@ -16,6 +16,17 @@ function taeho_theme_setup() {
     add_theme_support( 'custom-header' );
     add_theme_support( 'custom-background' );
     
+    // HTML5 마크업 지원 추가 (댓글 목록, 폼 등에 적용되어 구글 서치콘솔 인식 개선)
+    add_theme_support( 'html5', array(
+        'search-form',
+        'comment-form',
+        'comment-list',
+        'gallery',
+        'caption',
+        'style',
+        'script'
+    ) );
+    
     // 메뉴 등록
     register_nav_menus( array(
         'primary' => __( 'Primary Menu', 'taehos-light-core' ),
@@ -89,10 +100,10 @@ function taeho_append_tags_to_content( $content ) {
         $tags_list = get_the_tag_list( '', ' ' );
         if ( $tags_list ) {
             $tags_html  = '<div class="entry-tags">';
-            $tags_html .= '<span class="tags-label">' . esc_html__( '태그:', 'taehos-light-core' ) . '</span> ';
+            $tags_html .= '<span class="tags-label">' . esc_html__( '● 동일한 주제의 다른 글 보기(태그):', 'taehos-light-core' ) . '</span> ';
             $tags_html .= wp_kses_post( $tags_list );
             $tags_html .= '</div>';
-            
+
             $content .= $tags_html;
         }
     }
