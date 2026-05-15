@@ -571,7 +571,7 @@ function taeho_theme_dynamic_css() {
         .entry-content p,
         .entry-content li {
             font-size: {$post_font_size_desktop}px;
-            line-height: {$post_line_height};
+            line-height: {$post_line_height} !important;
         }
         
         /* 목록 페이지(메인, 카테고리 등) 데스크탑 폰트 크기 */
@@ -600,8 +600,11 @@ function taeho_theme_dynamic_css() {
         @media (max-width: 768px) {
             .entry-content,
             .entry-content p,
-            .entry-content li {
+            .entry-content li,
+            .entry-content .wp-block-paragraph,
+            .entry-content .wp-block-list li {
                 font-size: {$post_font_size_mobile}px;
+                line-height: {$post_line_height} !important;
             }
             
             /* 목록 페이지 모바일 폰트 크기 */
