@@ -488,6 +488,8 @@ function taeho_theme_dynamic_css() {
     $archive_excerpt_desktop = absint( get_theme_mod( 'archive_excerpt_font_size_desktop', 15 ) );
     $archive_excerpt_mobile  = absint( get_theme_mod( 'archive_excerpt_font_size_mobile', 14 ) );
 
+    $post_line_height = esc_attr( get_theme_mod( 'post_line_height', '1.6' ) );
+
     $h2_tag_style    = esc_attr( get_theme_mod( 'h2_tag_style', 'none' ) );
     $h3_tag_style    = esc_attr( get_theme_mod( 'h3_tag_style', 'none' ) );
     $code_bg_color   = sanitize_hex_color( get_theme_mod( 'code_bg_color', '#212529' ) );
@@ -569,7 +571,9 @@ function taeho_theme_dynamic_css() {
         }
         .entry-content,
         .entry-content p,
-        .entry-content li {
+        .entry-content li,
+        .entry-content .wp-block-paragraph,
+        .entry-content .wp-block-list li {
             font-size: {$post_font_size_desktop}px;
             line-height: {$post_line_height} !important;
         }
