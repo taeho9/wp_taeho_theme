@@ -22,19 +22,21 @@
     <header id="masthead" class="site-header">
         <div class="site-branding">
             <?php
-            if ( is_front_page() && is_home() ) :
+            if ( is_front_page() || is_home() ) : 
                 ?>
                 <h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
-                <?php
-            else :
+                <?php 
+            else : 
                 ?>
                 <p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
-                <?php
-            endif;
-            $taeho_description = get_bloginfo( 'description', 'display' );
-            if ( $taeho_description || is_customize_preview() ) :
-                ?>
-                <p class="site-description"><?php echo esc_html( $taeho_description ); ?></p>
+            <?php 
+            endif; 
+            ?>
+            <?php
+            $description = get_bloginfo( 'description', 'display' );
+            if ( $description || is_customize_preview() ) :
+            ?>
+            <p class="site-description"><?php echo $description; ?></p>
             <?php endif; ?>
         </div>
 

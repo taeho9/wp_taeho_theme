@@ -11,20 +11,26 @@ Text Domain: taehos-light-core
 */
 
 /* 글로벌 기본 스타일 */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 html {
-    overflow-y: scroll; /* 스크롤바 유무에 따른 레이아웃 흔들림 방지 */
-    overflow-x: hidden; /* 모바일 가로 화면 밖으로 삐져나가는 현상 방지 */
+    overflow-y: scroll;
+    /* 스크롤바 유무에 따른 레이아웃 흔들림 방지 */
+    overflow-x: hidden;
+    /* 모바일 가로 화면 밖으로 삐져나가는 현상 방지 */
 }
 
 body {
     margin: 0;
     padding: 0;
-    overflow-x: hidden; /* 모바일 가로 화면 밖으로 삐져나가는 현상 방지 */
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* 시스템 기본 폰트 사용 (Windows, Mac, iOS, Android) */
+    overflow-x: hidden;
+    /* 모바일 가로 화면 밖으로 삐져나가는 현상 방지 */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* 시스템 기본 폰트 사용 (Windows, Mac, iOS, Android) */
     background-color: #ffffff;
     color: #333;
     word-wrap: break-word;
@@ -60,9 +66,11 @@ table {
 /* 위젯 내부의 리스트 여백 초기화 */
 .widget ul,
 .widget ol {
-    list-style: none; /* 기본 점(bullet) 제거 (필요시 'disc' 등 유지 가능) */
+    list-style: none;
+    /* 기본 점(bullet) 제거 (필요시 'disc' 등 유지 가능) */
     margin: 0;
-    padding: 0; /* 왼쪽 여백 초기화 */
+    padding: 0;
+    /* 왼쪽 여백 초기화 */
 }
 
 .widget ul li,
@@ -93,14 +101,16 @@ table {
 
 .main-navigation a {
     display: block;
-    padding: 10px 15px; /* 배경 반전시 보기 좋도록 좌우 패딩 추가 */
-    border-radius: 4px; /* 배경 반전시 모서리 둥글게 */
+    padding: 10px 15px;
+    /* 배경 반전시 보기 좋도록 좌우 패딩 추가 */
+    border-radius: 4px;
+    /* 배경 반전시 모서리 둥글게 */
     transition: background-color 0.3s, color 0.3s;
 }
 
 /* 선택된(현재) 메뉴 항목 색상 반전 */
-.main-navigation .current-menu-item > a,
-.main-navigation .current_page_item > a {
+.main-navigation .current-menu-item>a,
+.main-navigation .current_page_item>a {
     background-color: #333;
     color: #fff;
 }
@@ -155,11 +165,11 @@ a {
         padding: 0 15px !important;
         gap: 20px !important;
     }
-    
+
     .site-header {
         padding: 15px !important;
     }
-    
+
     .main-navigation {
         position: relative;
     }
@@ -172,8 +182,10 @@ a {
         top: 0;
         bottom: 0;
         width: 40px;
-        pointer-events: none; /* 그라데이션 영역 터치(스와이프) 방해 금지 */
-        opacity: 0; /* 기본적으로 숨기고 자바스크립트로 제어 */
+        pointer-events: none;
+        /* 그라데이션 영역 터치(스와이프) 방해 금지 */
+        opacity: 0;
+        /* 기본적으로 숨기고 자바스크립트로 제어 */
         transition: opacity 0.3s ease;
     }
 
@@ -200,20 +212,25 @@ a {
         flex-wrap: nowrap;
         overflow-x: auto;
         justify-content: flex-start;
-        -webkit-overflow-scrolling: touch; /* 부드러운 터치 스크롤 */
+        -webkit-overflow-scrolling: touch;
+        /* 부드러운 터치 스크롤 */
         padding: 5px 0;
         /* 스크롤바 숨기기 */
-        -ms-overflow-style: none; /* IE, Edge */
-        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;
+        /* IE, Edge */
+        scrollbar-width: none;
+        /* Firefox */
     }
 
     .main-navigation ul::-webkit-scrollbar {
-        display: none; /* Chrome, Safari, Opera */
+        display: none;
+        /* Chrome, Safari, Opera */
     }
-    
+
     .main-navigation li {
         margin: 0 10px;
-        flex-shrink: 0; /* 메뉴 항목이 찌그러지거나 줄바꿈되지 않도록 고정 */
+        flex-shrink: 0;
+        /* 메뉴 항목이 찌그러지거나 줄바꿈되지 않도록 고정 */
     }
 }
 
@@ -225,14 +242,17 @@ code,
     border-radius: 4px;
     font-family: 'Consolas', 'Malgun Gothic', monospace;
     font-size: 0.9em;
-    color: #d63384; /* 포인트 색상 */
-    border: 1px solid #e2e2e2; /* 테마 기본 테두리 색상과 통일 */
+    color: #d63384;
+    /* 포인트 색상 */
+    border: 1px solid #e2e2e2;
+    /* 테마 기본 테두리 색상과 통일 */
     word-break: break-word;
 }
 
 pre,
 .wp-block-code {
-    background-color: #f9f9f9; /* 밝은 테마에 어울리는 배경 */
+    background-color: #f9f9f9;
+    /* 밝은 테마에 어울리는 배경 */
     padding: 15px;
     border-radius: 6px;
     overflow-x: auto;
@@ -245,7 +265,8 @@ pre code,
 .wp-block-code code {
     background-color: transparent;
     padding: 0;
-    color: #333333; /* 밝은 배경에 맞는 기본 텍스트 색상 */
+    color: #333333;
+    /* 밝은 배경에 맞는 기본 텍스트 색상 */
     border: none;
     border-radius: 0;
     font-family: inherit;
@@ -303,7 +324,7 @@ iframe.wp-embedded-content {
     padding: 30px;
     border-radius: 8px;
     margin-top: 40px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 #respond .comment-reply-title {
@@ -394,6 +415,7 @@ iframe.wp-embedded-content {
         flex-direction: column;
         gap: 20px;
     }
+
     #respond {
         padding: 20px;
     }
@@ -426,7 +448,8 @@ iframe.wp-embedded-content {
 }
 
 .comment-author .avatar {
-    border-radius: 50%; /* 프로필 사진 둥글게 */
+    border-radius: 50%;
+    /* 프로필 사진 둥글게 */
     width: 45px;
     height: 45px;
     object-fit: cover;
@@ -440,41 +463,50 @@ iframe.wp-embedded-content {
 }
 
 .comment-author .says {
-    display: none; /* "says:" 숨김 처리 */
+    display: none;
+    /* "says:" 숨김 처리 */
 }
 
 /* 날짜 등 메타 데이터 */
-.comment-meta, .comment-metadata {
+.comment-meta,
+.comment-metadata {
     margin-bottom: 15px;
     font-size: 0.85rem;
-    padding-left: 60px; /* 프로필 사진 너비 + 여백만큼 들여쓰기 */
+    padding-left: 60px;
+    /* 프로필 사진 너비 + 여백만큼 들여쓰기 */
 }
 
-.comment-meta a, .comment-metadata a {
+.comment-meta a,
+.comment-metadata a {
     color: #888;
     text-decoration: none;
 }
 
-.comment-meta a:hover, .comment-metadata a:hover {
+.comment-meta a:hover,
+.comment-metadata a:hover {
     color: #007cba;
 }
 
 /* 댓글 본문 */
-.comment-content, .comment > p {
+.comment-content,
+.comment>p {
     line-height: 1.6;
     color: #444;
     font-size: 1rem;
     margin-bottom: 15px;
-    padding-left: 60px; /* 프로필 사진 너비 + 여백만큼 들여쓰기 */
+    padding-left: 60px;
+    /* 프로필 사진 너비 + 여백만큼 들여쓰기 */
 }
 
-.comment-content p:last-child, .comment > p:last-child {
+.comment-content p:last-child,
+.comment>p:last-child {
     margin-bottom: 0;
 }
 
 /* 답글 버튼 */
 .reply {
-    padding-left: 60px; /* 프로필 사진 너비 + 여백만큼 들여쓰기 */
+    padding-left: 60px;
+    /* 프로필 사진 너비 + 여백만큼 들여쓰기 */
     margin-top: 15px;
 }
 
@@ -504,15 +536,21 @@ iframe.wp-embedded-content {
 
 /* 모바일 화면 대응: 댓글 들여쓰기 제거 */
 @media (max-width: 600px) {
-    .comment-meta, .comment-metadata, .comment-content, .comment > p, .reply {
-        padding-left: 0; /* 모바일에서는 사진 아래로 본문이 내려오게 설정 */
+
+    .comment-meta,
+    .comment-metadata,
+    .comment-content,
+    .comment>p,
+    .reply {
+        padding-left: 0;
+        /* 모바일에서는 사진 아래로 본문이 내려오게 설정 */
     }
-    
+
     .comment-author .avatar {
         width: 35px;
         height: 35px;
     }
-    
+
     .comment-list .children {
         padding-left: 15px;
     }
@@ -544,7 +582,8 @@ iframe.wp-embedded-content {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px; /* 버튼 간 간격 */
+    gap: 8px;
+    /* 버튼 간 간격 */
 }
 
 .pagination .page-numbers {
@@ -632,6 +671,7 @@ iframe.wp-embedded-content {
         right: auto;
         left: calc(100vw - 45px);
     }
+
     .scroll-btn {
         width: 35px;
         height: 35px;
