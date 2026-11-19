@@ -4,7 +4,7 @@ Theme URI: https://blogger.pe.kr
 Author: taeho
 Author URI: https://blogger.pe.kr
 Description: 가볍고 작고 빠른 고성능 맞춤형 워드프레스 테마. (Lightweight, small, and fast core theme)
-Version: 1.0.0
+Version: 1.5
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: taehos-light-core
@@ -45,43 +45,192 @@ video {
     max-width: 100%;
 }
 
-/* 테이블 반응형 처리 */
+/* 테이블 반응형 및 모던 스타일링 */
 table {
     width: 100%;
     max-width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 1.5em 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
-/* 사이드바 스타일 */
+table th,
+table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+}
+
+table th:last-child,
+table td:last-child {
+    border-right: none;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table th {
+    background-color: #f8fafc;
+    font-weight: 600;
+    color: #334155;
+}
+
+table tr:hover td {
+    background-color: #fbfcfe;
+}
+
+/* 사이드바 카드 스타일링 (v1.5) */
 .widget-area {
-    background-color: #f5f5f5;
-    padding: 20px;
-    border-radius: 4px;
+    background-color: transparent;
+    padding: 0;
 }
 
 .widget {
-    margin-bottom: 30px;
+    background-color: #ffffff;
+    border: 1px solid #eef2f6;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.widget:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.widget-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 0;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    position: relative;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.widget-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 36px;
+    height: 2px;
+    background-color: #007cba;
+    border-radius: 2px;
 }
 
 /* 위젯 내부의 리스트 여백 초기화 */
 .widget ul,
 .widget ol {
     list-style: none;
-    /* 기본 점(bullet) 제거 (필요시 'disc' 등 유지 가능) */
     margin: 0;
     padding: 0;
-    /* 왼쪽 여백 초기화 */
 }
 
 .widget ul li,
 .widget ol li {
-    padding: 8px 0;
-    border-bottom: 1px solid #e2e2e2;
+    padding: 9px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: padding-left 0.2s ease;
+}
+
+.widget ul li:hover,
+.widget ol li:hover {
+    padding-left: 4px;
+}
+
+.widget ul li a,
+.widget ol li a {
+    color: #475569;
+    transition: color 0.2s ease;
+}
+
+.widget ul li a:hover,
+.widget ol li a:hover {
+    color: #007cba;
 }
 
 .widget ul li:last-child,
 .widget ol li:last-child {
     border-bottom: none;
+}
+
+/* 사이드바 검색 위젯 및 블록 스타일링 (v1.5) */
+.widget .wp-block-search {
+    margin-bottom: 0;
+}
+
+.widget .wp-block-search__label {
+    display: none;
+    /* 상단 widget-title로 대체되므로 중복 라벨 숨김 */
+}
+
+.widget .wp-block-search__inside-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.widget .wp-block-search__input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 20px 0 0 20px !important;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.widget .wp-block-search__input:focus {
+    border-color: #007cba;
+}
+
+.widget .wp-block-search__button {
+    padding: 10px 18px;
+    background-color: #007cba !important;
+    color: #fff !important;
+    border: 1px solid #007cba !important;
+    border-radius: 0 20px 20px 0 !important;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.widget .wp-block-search__button:hover {
+    background-color: #005a87 !important;
+    border-color: #005a87 !important;
+}
+
+.widget .search-form {
+    margin: 0;
+}
+
+/* 제목 블록 바로 뒤에 검색 블록이 오는 경우 카드 병합 CSS 방어 */
+.widget:has(+ .widget form[role="search"]),
+.widget:has(+ .widget .wp-block-search),
+.widget:has(+ .widget .search-form) {
+    margin-bottom: 0 !important;
+    border-bottom: none !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    padding-bottom: 6px !important;
+    box-shadow: none !important;
+}
+
+.widget:has(form[role="search"]),
+.widget:has(.wp-block-search),
+.widget:has(.search-form) {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
 }
 
 /* 네비게이션 가로 정렬 */
@@ -675,5 +824,277 @@ iframe.wp-embedded-content {
     .scroll-btn {
         width: 35px;
         height: 35px;
+    }
+}
+
+/* ==========================================================================
+   v1.5 UI/UX & Typography 고도화 스타일
+   ========================================================================== */
+
+/* 상단 읽기 진행률 표시줄 (Reading Progress Bar) */
+#reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #007cba, #00b4d8);
+    z-index: 99999;
+    transition: width 0.1s ease-out;
+}
+
+/* 본문 콘텐츠 타이포그래피 및 소제목 스타일 */
+.entry-content {
+    line-height: 1.8;
+    color: #333333;
+    word-break: break-word;
+}
+
+.entry-content p {
+    margin-bottom: 1.6em;
+}
+
+.entry-content h2 {
+    border-left: 4px solid #007cba;
+    padding-left: 14px;
+    margin-top: 2.2em;
+    margin-bottom: 0.9em;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.entry-content h3 {
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-top: 1.8em;
+    margin-bottom: 0.8em;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.entry-content h4 {
+    margin-top: 1.5em;
+    margin-bottom: 0.6em;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* 현대적 인용구(Blockquote) 스타일 */
+blockquote,
+.entry-content blockquote {
+    background-color: #f8fafc;
+    border-left: 4px solid #007cba;
+    margin: 1.8em 0;
+    padding: 16px 22px;
+    border-radius: 0 8px 8px 0;
+    color: #475569;
+    font-style: normal;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+blockquote p:last-child,
+.entry-content blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* 본문 링크 스타일 (버튼, 이미지, 태그 제외) */
+.entry-content a:not(.button):not(.wp-block-button__link):not(:has(img)):not(.cat-chip) {
+    color: #007cba;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 124, 186, 0.35);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.entry-content a:not(.button):not(.wp-block-button__link):not(:has(img)):not(.cat-chip):hover {
+    color: #005a87;
+    border-bottom-color: #005a87;
+}
+
+/* 콜아웃(Callout) 박스 유틸리티 */
+.callout-box {
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 1.6em 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+.callout-box.info {
+    background-color: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    color: #1e40af;
+}
+
+.callout-box.tip {
+    background-color: #f0fdf4;
+    border-left: 4px solid #10b981;
+    color: #065f46;
+}
+
+.callout-box.warning {
+    background-color: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    color: #92400e;
+}
+
+/* 포스트 대표 이미지 (Featured Image) 스타일 */
+.post-thumbnail {
+    margin-bottom: 1.8em;
+}
+
+.post-thumbnail img {
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* 카테고리 알약 칩(Pill Badge) */
+.cat-chip,
+.entry-meta .cat-chip {
+    display: inline-block;
+    background-color: #f1f5f9;
+    color: #475569;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    margin-right: 6px;
+    margin-bottom: 4px;
+    vertical-align: middle;
+}
+
+.cat-chip:hover,
+.entry-meta .cat-chip:hover {
+    background-color: #007cba;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* 글 목록/검색결과 카드형 스타일 (Blog / Archive / Search Item) */
+.blog article.post,
+.archive article.post,
+.archive-result-item,
+.search-result-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px !important;
+    border: 1px solid #eef2f6 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.blog article.post:hover,
+.archive article.post:hover,
+.archive-result-item:hover,
+.search-result-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    border-color: #e2e8f0 !important;
+}
+
+/* 글 목록(메인, 카테고리, 검색결과 등) 글 제목 링크 스타일 */
+.entry-title a,
+.blog .entry-title a,
+.archive .entry-title a,
+.search .entry-title a,
+.archive-result-item .entry-title a,
+.search-result-item .entry-title a {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+/* 글 제목에 마우스 커서가 올라갔을 때만 언더바 표시 */
+.entry-title a:hover,
+.blog .entry-title a:hover,
+.archive .entry-title a:hover,
+.search .entry-title a:hover,
+.archive-result-item .entry-title a:hover,
+.search-result-item .entry-title a:hover {
+    text-decoration: underline !important;
+    color: #007cba !important;
+}
+
+/* 이전 글 / 다음 글 카드 네비게이션 (Single Post Navigation) */
+.post-navigation {
+    margin: 45px 0 25px;
+    padding-top: 30px;
+    border-top: 1px solid #eef2f6;
+}
+
+.post-navigation .nav-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.post-navigation .nav-previous,
+.post-navigation .nav-next {
+    background-color: #f8fafc;
+    border: 1px solid #eef2f6;
+    border-radius: 10px;
+    padding: 16px 20px;
+    transition: all 0.25s ease;
+}
+
+.post-navigation .nav-previous:hover,
+.post-navigation .nav-next:hover {
+    background-color: #ffffff;
+    border-color: #007cba;
+    box-shadow: 0 4px 14px rgba(0, 124, 186, 0.08);
+    transform: translateY(-2px);
+}
+
+.post-navigation .nav-next {
+    text-align: right;
+}
+
+.post-navigation .nav-subtitle {
+    display: block;
+    font-size: 0.8rem;
+    color: #888888;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.post-navigation .nav-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #333333;
+    line-height: 1.4;
+}
+
+.post-navigation a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .post-navigation .nav-links {
+        grid-template-columns: 1fr;
+    }
+
+    .post-navigation .nav-next {
+        text-align: left;
+    }
+
+    .archive-result-item,
+    .search-result-item {
+        padding: 18px 20px;
     }
 }

@@ -31,18 +31,21 @@ get_header();
                 while ( have_posts() ) :
                     the_post();
                     ?>
-                    <li id="post-<?php the_ID(); ?>" <?php post_class( 'archive-result-item' ); ?> style="margin-bottom: 2.5em; padding-bottom: 1.5em; border-bottom: 1px solid #eaeaea;">
+                    <li id="post-<?php the_ID(); ?>" <?php post_class( 'archive-result-item' ); ?>>
                         <h2 class="entry-title" style="margin-bottom: 0.5em; font-size: 1.5em;">
-                            <a href="<?php echo esc_url( get_permalink() ); ?>" rel="bookmark" style="text-decoration: none; color: inherit;">
+                            <a href="<?php echo esc_url( get_permalink() ); ?>" rel="bookmark">
                                 <?php the_title(); ?>
                             </a>
                         </h2>
-                        <div class="entry-meta" style="font-size: 0.9em; color: #777; margin-bottom: 1em;">
+                        <div class="entry-meta" style="font-size: 0.9em; color: #777; margin-bottom: 1em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px;">
                             <?php
-                            // 카테고리 출력
-                            $categories_list = get_the_category_list( esc_html__( ', ', 'taehos-light-core' ) );
-                            if ( $categories_list ) {
-                                printf( '<span class="cat-links">' . esc_html__( '카테고리: %s', 'taehos-light-core' ) . '</span> <span style="margin: 0 8px;">|</span> ', $categories_list );
+                            // 카테고리 칩 출력
+                            $categories = get_the_category();
+                            if ( ! empty( $categories ) ) {
+                                foreach ( $categories as $category ) {
+                                    echo '<a href="' . esc_url( get_category_link( $category->term_id ) ) . '" class="cat-chip">' . esc_html( $category->name ) . '</a>';
+                                }
+                                echo '<span class="meta-sep" style="margin: 0 4px; color: #cbd5e1;">|</span>';
                             }
 
                             // 날짜 출력

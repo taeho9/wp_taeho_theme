@@ -16,15 +16,19 @@
 
         if ( 'post' === get_post_type() ) :
             ?>
-            <div class="entry-meta" style="margin-bottom: 1em; color: #666; font-size: 0.9em;">
+            <div class="entry-meta" style="margin-bottom: 1.2em; color: #666; font-size: 0.9em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px;">
                 <?php
-                $categories_list = get_the_category_list( ', ' );
-                if ( $categories_list ) {
-                    echo wp_kses_post( $categories_list ) . ' | ';
+                $categories = get_the_category();
+                if ( ! empty( $categories ) ) {
+                    foreach ( $categories as $category ) {
+                        echo '<a href="' . esc_url( get_category_link( $category->term_id ) ) . '" class="cat-chip">' . esc_html( $category->name ) . '</a>';
+                    }
+                    echo '<span class="meta-sep" style="margin: 0 4px; color: #cbd5e1;">|</span>';
                 }
-                echo '최초 작성일 : ' . esc_html( get_the_date( 'Y-m-d' ) );
+                echo '<span>최초 작성일 : ' . esc_html( get_the_date( 'Y-m-d' ) ) . '</span>';
                 if ( get_theme_mod( 'show_modified_date', true ) ) {
-                    echo ' | 마지막 수정일 : ' . esc_html( get_the_modified_date( 'Y-m-d' ) );
+                    echo '<span class="meta-sep" style="margin: 0 4px; color: #cbd5e1;">|</span>';
+                    echo '<span>마지막 수정일 : ' . esc_html( get_the_modified_date( 'Y-m-d' ) ) . '</span>';
                 }
                 ?>
             </div>
