@@ -903,17 +903,31 @@ blockquote p:last-child,
     margin-bottom: 0;
 }
 
-/* 본문 링크 스타일 (버튼, 이미지, 태그 제외) */
-.entry-content a:not(.button):not(.wp-block-button__link):not(:has(img)):not(.cat-chip) {
+/* 본문 링크 스타일 (버튼, 이미지, 태그, 제목, 플러그인 카드 링크 제외) */
+.entry-content a:not(.button):not(.wp-block-button__link):not(:has(img)):not(.cat-chip):not(.plv-title a):not(.plv-item a) {
     color: #007cba;
     text-decoration: none;
     border-bottom: 1px solid rgba(0, 124, 186, 0.35);
     transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.entry-content a:not(.button):not(.wp-block-button__link):not(:has(img)):not(.cat-chip):hover {
+.entry-content a:not(.button):not(.wp-block-button__link):not(:has(img)):not(.cat-chip):not(.plv-title a):not(.plv-item a):hover {
     color: #005a87;
     border-bottom-color: #005a87;
+}
+
+/* 제목 내부 링크 및 목록 카드(PLV 플러그인 포함) 링크 언더바 강제 제거 */
+.entry-content h1 a,
+.entry-content h2 a,
+.entry-content h3 a,
+.entry-content h4 a,
+.entry-content h5 a,
+.entry-content h6 a,
+.plv-wrapper a,
+.plv-item a,
+.plv-title a {
+    border-bottom: none !important;
+    box-shadow: none !important;
 }
 
 /* 콜아웃(Callout) 박스 유틸리티 */
@@ -1004,17 +1018,20 @@ blockquote p:last-child,
     border-color: #e2e8f0 !important;
 }
 
-/* 글 목록(메인, 카테고리, 검색결과 등) 글 제목 링크 스타일 */
+/* 글 목록(메인 PLV 플러그인, 카테고리, 검색결과 등) 글 제목 링크 스타일 */
 .entry-title a,
 .blog .entry-title a,
 .archive .entry-title a,
 .search .entry-title a,
 .archive-result-item .entry-title a,
-.search-result-item .entry-title a {
+.search-result-item .entry-title a,
+.plv-title a,
+.plv-item .plv-title a {
     text-decoration: none !important;
     border-bottom: none !important;
+    box-shadow: none !important;
     color: inherit;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, text-decoration 0.2s ease;
 }
 
 /* 글 제목에 마우스 커서가 올라갔을 때만 언더바 표시 */
@@ -1023,9 +1040,91 @@ blockquote p:last-child,
 .archive .entry-title a:hover,
 .search .entry-title a:hover,
 .archive-result-item .entry-title a:hover,
-.search-result-item .entry-title a:hover {
+.search-result-item .entry-title a:hover,
+.plv-title a:hover,
+.plv-item .plv-title a:hover {
     text-decoration: underline !important;
+    border-bottom: none !important;
     color: #007cba !important;
+}
+
+/* 작성자 프로필 카드 (Author Bio Box - v1.5) */
+.author-bio-box {
+    background-color: #ffffff;
+    border: 1px solid #eef2f6;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 40px 0 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.author-bio-box .author-avatar {
+    flex-shrink: 0;
+}
+
+.author-bio-box .author-avatar img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: block;
+}
+
+.author-bio-box .author-info {
+    flex: 1;
+}
+
+.author-bio-box .author-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.author-bio-box .author-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.author-bio-box .author-badge {
+    display: inline-block;
+    background-color: #eff6ff;
+    color: #007cba;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #dbeafe;
+}
+
+.author-bio-box .author-desc {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.author-bio-box a {
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+@media (max-width: 600px) {
+    .author-bio-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .author-bio-box .author-header {
+        justify-content: center;
+    }
 }
 
 /* 이전 글 / 다음 글 카드 네비게이션 (Single Post Navigation) */
