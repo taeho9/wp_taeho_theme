@@ -344,6 +344,20 @@ function taeho_theme_customize_register( $wp_customize ) {
         'type'        => 'checkbox',
     ) );
 
+    // 본문 하단 운영자 프로필 표시 여부 (v1.5)
+    $wp_customize->add_setting( 'show_author_profile', array(
+        'default'           => true,
+        'sanitize_callback' => function( $checked ) {
+            return ( ( isset( $checked ) && true == $checked ) ? true : false );
+        },
+    ) );
+    $wp_customize->add_control( 'show_author_profile', array(
+        'label'       => __( '본문 하단에 운영자 프로필 표시', 'taehos-light-core' ),
+        'description' => __( '체크 해제 시 글 본문 하단의 프로필 카드가 숨겨집니다. (사이드바 위젯만 사용할 때 유용)', 'taehos-light-core' ),
+        'section'     => 'taeho_content_style_section',
+        'type'        => 'checkbox',
+    ) );
+
     // 검색 결과 설정 패널
     $wp_customize->add_section( 'taeho_search_section', array(
         'title'      => __( '검색 결과 설정', 'taehos-light-core' ),

@@ -59,6 +59,7 @@ add_action( 'widgets_init', 'taeho_theme_widgets_init' );
 // 커스텀 모듈 로드
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/security.php';
+require_once get_template_directory() . '/inc/profile-widget.php';
 
 // 댓글 폼 필드 및 순서 사용자 정의
 function taeho_custom_comment_form( $fields ) {

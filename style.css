@@ -1048,7 +1048,11 @@ blockquote p:last-child,
     color: #007cba !important;
 }
 
-/* 작성자 프로필 카드 (Author Bio Box - v1.5) */
+/* ==========================================================================
+   작성자 프로필 카드 (Author Bio Box & Sidebar Widget - v1.5)
+   ========================================================================== */
+
+/* 본문 하단 프로필 카드 */
 .author-bio-box {
     background-color: #ffffff;
     border: 1px solid #eef2f6;
@@ -1066,12 +1070,18 @@ blockquote p:last-child,
 }
 
 .author-bio-box .author-avatar img {
-    width: 72px;
-    height: 72px;
+    width: 76px;
+    height: 76px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
     display: block;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.author-bio-box .author-avatar a:hover img {
+    transform: scale(1.06);
+    box-shadow: 0 5px 15px rgba(0, 124, 186, 0.25);
 }
 
 .author-bio-box .author-info {
@@ -1082,7 +1092,7 @@ blockquote p:last-child,
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     flex-wrap: wrap;
 }
 
@@ -1093,7 +1103,18 @@ blockquote p:last-child,
     margin: 0;
 }
 
-.author-bio-box .author-badge {
+.author-bio-box .author-name a {
+    color: inherit;
+    text-decoration: none !important;
+    border-bottom: none !important;
+    transition: color 0.2s ease;
+}
+
+.author-bio-box .author-name a:hover {
+    color: #007cba;
+}
+
+.author-badge {
     display: inline-block;
     background-color: #eff6ff;
     color: #007cba;
@@ -1104,27 +1125,147 @@ blockquote p:last-child,
     border: 1px solid #dbeafe;
 }
 
-.author-bio-box .author-desc {
+.author-bio-box .author-desc,
+.sidebar-profile-card .sidebar-profile-desc {
     color: #64748b;
     font-size: 0.95rem;
-    line-height: 1.6;
+    line-height: 1.65;
     margin: 0;
 }
 
-.author-bio-box a {
+/* "프로필 보기" 공용 캡슐 버튼 스타일 */
+.author-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 14px;
+    background: linear-gradient(135deg, #007cba, #0096c7);
+    color: #ffffff !important;
+    border-radius: 20px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(0, 124, 186, 0.25);
+    transition: all 0.25s ease;
+    margin-left: auto;
+}
+
+.author-profile-btn:hover {
+    background: linear-gradient(135deg, #005a87, #007cba);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 124, 186, 0.35);
+}
+
+/* 바이오그래피(소개글) 본문 안의 링크를 예쁜 칩 버튼으로 꾸미기 */
+.author-bio-box .author-desc a,
+.sidebar-profile-card .sidebar-profile-desc a {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    background-color: #f0f7ff;
+    color: #007cba !important;
+    border: 1px solid #cce3ff;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
     text-decoration: none !important;
     border-bottom: none !important;
+    margin: 0 3px;
+    vertical-align: baseline;
+    transition: all 0.2s ease;
+}
+
+.author-bio-box .author-desc a:hover,
+.sidebar-profile-card .sidebar-profile-desc a:hover {
+    background-color: #007cba;
+    color: #ffffff !important;
+    border-color: #007cba;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 124, 186, 0.2);
 }
 
 @media (max-width: 600px) {
     .author-bio-box {
         flex-direction: column;
         text-align: center;
-        padding: 20px;
+        padding: 22px 20px;
     }
+
     .author-bio-box .author-header {
         justify-content: center;
     }
+
+    .author-bio-box .author-profile-btn {
+        margin: 10px auto 0;
+    }
+}
+
+/* 사이드바 전용 프로필 카드 스타일 */
+.sidebar-profile-card {
+    text-align: center;
+    padding: 5px 0;
+}
+
+.sidebar-profile-card .sidebar-profile-avatar {
+    margin-bottom: 14px;
+}
+
+.sidebar-profile-card .sidebar-profile-avatar img {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sidebar-profile-card .sidebar-profile-avatar a:hover img {
+    transform: scale(1.06);
+    box-shadow: 0 5px 15px rgba(0, 124, 186, 0.25);
+}
+
+.sidebar-profile-card .sidebar-profile-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 6px 0;
+}
+
+.sidebar-profile-card .sidebar-profile-name a {
+    color: inherit;
+    text-decoration: none !important;
+    border-bottom: none !important;
+    transition: color 0.2s ease;
+}
+
+.sidebar-profile-card .sidebar-profile-name a:hover {
+    color: #007cba;
+}
+
+.sidebar-profile-card .author-badge {
+    margin-bottom: 12px;
+}
+
+.sidebar-profile-card .sidebar-profile-desc {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    text-align: left;
+    word-break: keep-all;
+    line-height: 1.6;
+}
+
+.sidebar-profile-card .sidebar-profile-action .author-profile-btn {
+    display: flex;
+    width: 100%;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border-radius: 24px;
+    margin: 0 auto;
 }
 
 /* 이전 글 / 다음 글 카드 네비게이션 (Single Post Navigation) */
