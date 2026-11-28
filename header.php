@@ -15,6 +15,7 @@
 
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<div id="reading-progress-bar"></div>
 
 <div id="page" class="site">
     <a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'taehos-light-core' ); ?></a>
@@ -22,19 +23,21 @@
     <header id="masthead" class="site-header">
         <div class="site-branding">
             <?php
-            if ( is_front_page() && is_home() ) :
+            if ( is_front_page() || is_home() ) : 
                 ?>
                 <h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
-                <?php
-            else :
+                <?php 
+            else : 
                 ?>
                 <p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
-                <?php
-            endif;
-            $taeho_description = get_bloginfo( 'description', 'display' );
-            if ( $taeho_description || is_customize_preview() ) :
-                ?>
-                <p class="site-description"><?php echo esc_html( $taeho_description ); ?></p>
+            <?php 
+            endif; 
+            ?>
+            <?php
+            $description = get_bloginfo( 'description', 'display' );
+            if ( $description || is_customize_preview() ) :
+            ?>
+            <p class="site-description"><?php echo $description; ?></p>
             <?php endif; ?>
         </div>
 

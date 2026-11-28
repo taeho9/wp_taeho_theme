@@ -246,6 +246,22 @@ function taeho_theme_customize_register( $wp_customize ) {
         'priority'   => 55,
     ) );
 
+    // 본문 줄간격
+    $wp_customize->add_setting( 'post_line_height', array(
+        'default'           => '1.6',
+        'sanitize_callback' => 'sanitize_text_field',
+    ) );
+    $wp_customize->add_control( 'post_line_height', array(
+        'label'       => __( '본문 줄간격', 'taehos-light-core' ),
+        'section'     => 'taeho_content_style_section',
+        'type'        => 'select',
+        'choices'     => array(
+            '1.4' => __( '좁게 (1.4)', 'taehos-light-core' ),
+            '1.6' => __( '보통 (1.6)', 'taehos-light-core' ),
+            '1.8' => __( '넓게 (1.8)', 'taehos-light-core' ),
+        ),
+    ) );
+
     // H2 태그 박스 스타일
     $wp_customize->add_setting( 'h2_tag_style', array(
         'default'           => 'none',
@@ -324,6 +340,20 @@ function taeho_theme_customize_register( $wp_customize ) {
     ) );
     $wp_customize->add_control( 'show_modified_date', array(
         'label'       => __( '본문 마지막 수정일 표시', 'taehos-light-core' ),
+        'section'     => 'taeho_content_style_section',
+        'type'        => 'checkbox',
+    ) );
+
+    // 본문 하단 운영자 프로필 표시 여부 (v1.5)
+    $wp_customize->add_setting( 'show_author_profile', array(
+        'default'           => true,
+        'sanitize_callback' => function( $checked ) {
+            return ( ( isset( $checked ) && true == $checked ) ? true : false );
+        },
+    ) );
+    $wp_customize->add_control( 'show_author_profile', array(
+        'label'       => __( '본문 하단에 운영자 프로필 표시', 'taehos-light-core' ),
+        'description' => __( '체크 해제 시 글 본문 하단의 프로필 카드가 숨겨집니다. (사이드바 위젯만 사용할 때 유용)', 'taehos-light-core' ),
         'section'     => 'taeho_content_style_section',
         'type'        => 'checkbox',
     ) );
@@ -472,6 +502,8 @@ function taeho_theme_dynamic_css() {
     $archive_excerpt_desktop = absint( get_theme_mod( 'archive_excerpt_font_size_desktop', 15 ) );
     $archive_excerpt_mobile  = absint( get_theme_mod( 'archive_excerpt_font_size_mobile', 14 ) );
 
+    $post_line_height = esc_attr( get_theme_mod( 'post_line_height', '1.6' ) );
+
     $h2_tag_style    = esc_attr( get_theme_mod( 'h2_tag_style', 'none' ) );
     $h3_tag_style    = esc_attr( get_theme_mod( 'h3_tag_style', 'none' ) );
     $code_bg_color   = sanitize_hex_color( get_theme_mod( 'code_bg_color', '#212529' ) );
@@ -553,8 +585,11 @@ function taeho_theme_dynamic_css() {
         }
         .entry-content,
         .entry-content p,
-        .entry-content li {
+        .entry-content li,
+        .entry-content .wp-block-paragraph,
+        .entry-content .wp-block-list li {
             font-size: {$post_font_size_desktop}px;
+            line-height: {$post_line_height} !important;
         }
         
         /* 목록 페이지(메인, 카테고리 등) 데스크탑 폰트 크기 */
@@ -583,8 +618,11 @@ function taeho_theme_dynamic_css() {
         @media (max-width: 768px) {
             .entry-content,
             .entry-content p,
-            .entry-content li {
+            .entry-content li,
+            .entry-content .wp-block-paragraph,
+            .entry-content .wp-block-list li {
                 font-size: {$post_font_size_mobile}px;
+                line-height: {$post_line_height} !important;
             }
             
             /* 목록 페이지 모바일 폰트 크기 */

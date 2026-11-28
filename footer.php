@@ -52,6 +52,51 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    // 상단 읽기 진행률 바 (Reading Progress Bar)
+    var progressBar = document.getElementById('reading-progress-bar');
+    if (progressBar) {
+        var ticking = false;
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                    var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    var scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                    progressBar.style.width = scrolled + '%';
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+    }
+
+    // 사이드바 분리된 검색 제목 위젯과 검색창 위젯 자동 병합
+    var sidebarArea = document.querySelector('.widget-area');
+    if (sidebarArea) {
+        var sidebarWidgets = sidebarArea.querySelectorAll('.widget');
+        sidebarWidgets.forEach(function(w) {
+            var nextW = w.nextElementSibling;
+            if (nextW && nextW.classList.contains('widget')) {
+                var hasSearchInNext = nextW.querySelector('form[role="search"], .wp-block-search, .search-form, input[type="search"]');
+                var hasInputInCur = w.querySelector('input, form, ul, ol');
+                var headingInCur = w.querySelector('h1, h2, h3, h4, h5, h6, p, .widget-title, .wp-block-heading');
+
+                // 현재 위젯에 폼/목록이 없고 제목만 있으며, 다음 위젯에 검색창이 위치한 경우 하나로 합침
+                if (hasSearchInNext && !hasInputInCur && headingInCur) {
+                    var titleText = headingInCur.textContent.trim();
+                    var existingTitle = nextW.querySelector('.widget-title');
+                    if (!existingTitle) {
+                        var mergedTitle = document.createElement('h2');
+                        mergedTitle.className = 'widget-title';
+                        mergedTitle.textContent = titleText;
+                        nextW.insertBefore(mergedTitle, nextW.firstChild);
+                    }
+                    w.remove();
+                }
+            }
+        });
+    }
+
     // 플로팅 스크롤 네비게이션 로직
     var floatNav = document.querySelector('.floating-scroll-nav');
     if (floatNav) {
