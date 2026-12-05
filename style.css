@@ -4,7 +4,7 @@ Theme URI: https://blogger.pe.kr
 Author: taeho
 Author URI: https://blogger.pe.kr
 Description: 가볍고 작고 빠른 고성능 맞춤형 워드프레스 테마. (Lightweight, small, and fast core theme)
-Version: 1.5
+Version: 1.5.1
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: taehos-light-core
@@ -29,12 +29,23 @@ body {
     padding: 0;
     overflow-x: hidden;
     /* 모바일 가로 화면 밖으로 삐져나가는 현상 방지 */
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    /* 시스템 기본 폰트 사용 (Windows, Mac, iOS, Android) */
+    font-family: "Segoe UI", "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Roboto, sans-serif;
+    /* Windows 내장 폰트(Segoe UI + 맑은 고딕) 우선 적용 및 타 OS 폴백 */
     background-color: #ffffff;
     color: #333;
     word-wrap: break-word;
     overflow-wrap: break-word;
+}
+
+/* 제목 계열 폰트 및 자간 최적화 */
+h1,
+h2,
+h3,
+h4,
+.site-title,
+.entry-title {
+    font-family: "Segoe UI", "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    letter-spacing: -0.02em;
 }
 
 /* 미디어 요소 반응형 처리 */
@@ -113,6 +124,7 @@ table tr:hover td {
     padding-bottom: 10px;
     position: relative;
     border-bottom: 2px solid #f1f5f9;
+    letter-spacing: -0.02em;
 }
 
 .widget-title::after {
@@ -186,6 +198,7 @@ table tr:hover td {
     border: 1px solid #ddd;
     border-radius: 20px 0 0 20px !important;
     font-size: 15px;
+    font-family: inherit;
     outline: none;
     transition: border-color 0.2s ease;
 }
@@ -201,6 +214,7 @@ table tr:hover td {
     border: 1px solid #007cba !important;
     border-radius: 0 20px 20px 0 !important;
     font-size: 15px;
+    font-family: inherit;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -381,6 +395,12 @@ a {
         flex-shrink: 0;
         /* 메뉴 항목이 찌그러지거나 줄바꿈되지 않도록 고정 */
     }
+
+    figure.wp-block-embed,
+    figure.wp-block-embed-wordpress {
+        width: 100%;
+        max-width: 100%;
+    }
 }
 
 /* 코드 블록 및 인라인 코드 스타일링 */
@@ -389,7 +409,7 @@ code,
     background-color: #f5f5f5;
     padding: 0.2em 0.4em;
     border-radius: 4px;
-    font-family: 'Consolas', 'Malgun Gothic', monospace;
+    font-family: "Cascadia Mono", "Consolas", "Malgun Gothic", monospace;
     font-size: 0.9em;
     color: #d63384;
     /* 포인트 색상 */
@@ -407,7 +427,7 @@ pre,
     overflow-x: auto;
     border: 1px solid #e2e2e2;
     margin-bottom: 20px;
-    font-family: 'Consolas', 'Malgun Gothic', monospace;
+    font-family: "Cascadia Mono", "Consolas", "Malgun Gothic", monospace;
 }
 
 pre code,
@@ -817,8 +837,8 @@ iframe.wp-embedded-content {
 
 @media (max-width: 768px) {
     .floating-scroll-nav {
-        right: auto;
-        left: calc(100vw - 45px);
+        left: auto;
+        right: 12px;
     }
 
     .scroll-btn {
@@ -863,7 +883,7 @@ iframe.wp-embedded-content {
     font-weight: 700;
     color: #1e293b;
     line-height: 1.4;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
 }
 
 .entry-content h3 {
@@ -875,6 +895,7 @@ iframe.wp-embedded-content {
     font-weight: 600;
     color: #334155;
     line-height: 1.4;
+    letter-spacing: -0.02em;
 }
 
 .entry-content h4 {
@@ -883,6 +904,7 @@ iframe.wp-embedded-content {
     font-size: 1.15rem;
     font-weight: 600;
     color: #475569;
+    letter-spacing: -0.01em;
 }
 
 /* 현대적 인용구(Blockquote) 스타일 */
